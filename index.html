@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>PPDB 2025/2026 — SMA Negeri 1 Nusantara</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+<style>
+:root{--navy:#0A1628;--gold:#E8B84B;--gold2:#F5CC6E;--cream:#FAF7F0;--white:#fff;--text:#1E293B;--gray:#64748B;--border:#E2E8F0;--green:#16a34a;--red:#dc2626}
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'DM Sans',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+::-webkit-scrollbar{width:5px}::-webkit-scrollbar-thumb{background:#cbd5e1;border-radius:3px}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:.9rem 5%;background:rgba(10,22,40,.95);backdrop-filter:blur(12px);border-bottom:1px solid rgba(232,184,75,.15)}
+.nav-brand{display:flex;align-items:center;gap:.75rem}
+.nav-logo{width:36px;height:36px;background:var(--gold);border-radius:8px;display:flex;align-items:center;justify-content:center;font-family:'Playfair Display',serif;font-weight:800;font-size:.9rem;color:var(--navy)}
+.nav-name{font-weight:700;font-size:.88rem;color:#fff;line-height:1.3}
+.nav-name small{display:block;color:rgba(255,255,255,.4);font-size:.7rem;font-weight:400}
+.nav-links{display:flex;align-items:center;gap:1.5rem;list-style:none}
+.nav-links a{color:rgba(255,255,255,.65);font-size:.85rem;font-weight:500;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-cta{background:var(--gold);color:var(--navy);padding:.45rem 1.1rem;border-radius:8px;font-weight:700;font-size:.85rem;transition:background .2s}
+.nav-cta:hover{background:var(--gold2)}
+.nav-ham{display:none;background:none;border:none;color:rgba(255,255,255,.8);cursor:pointer;font-size:1.5rem;line-height:1}
+.mobile-nav{display:none;position:fixed;top:61px;left:0;right:0;z-index:99;background:var(--navy);padding:1.2rem 5%;border-bottom:1px solid rgba(232,184,75,.2);flex-direction:column;gap:.75rem}
+.mobile-nav.open{display:flex}
+.mobile-nav a{color:rgba(255,255,255,.75);font-size:.9rem;padding:.45rem 0;border-bottom:1px solid rgba(255,255,255,.07)}
+.mobile-nav a:last-child{color:var(--gold);font-weight:700;border:none}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 5% 4rem;background:radial-gradient(ellipse 100% 70% at 50% 0%,rgba(232,184,75,.12),transparent 60%),linear-gradient(180deg,var(--navy) 0%,#0d2244 60%,#0a1628 100%);position:relative;overflow:hidden}
+.hero-dots{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:30px 30px;pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:.5rem;background:rgba(232,184,75,.1);border:1px solid rgba(232,184,75,.3);color:var(--gold);padding:.35rem 1rem;border-radius:20px;font-size:.78rem;font-weight:600;margin-bottom:1.5rem}
+.hero h1{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,6vw,4rem);color:#fff;line-height:1.15;margin-bottom:1.25rem;max-width:800px}
+.hero h1 span{color:var(--gold)}
+.hero p{font-size:1rem;color:rgba(255,255,255,.6);max-width:560px;line-height:1.7;margin-bottom:2.5rem}
+.hero-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.btn-gold{background:var(--gold);color:var(--navy);padding:.8rem 2rem;border-radius:10px;font-weight:700;font-size:.95rem;display:inline-flex;align-items:center;gap:.5rem;transition:transform .15s,box-shadow .2s;box-shadow:0 4px 16px rgba(232,184,75,.35)}
+.btn-gold:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(232,184,75,.45)}
+.btn-outline{background:transparent;color:rgba(255,255,255,.8);border:1.5px solid rgba(255,255,255,.25);padding:.8rem 2rem;border-radius:10px;font-weight:600;font-size:.95rem;display:inline-flex;align-items:center;gap:.5rem;transition:all .2s}
+.btn-outline:hover{border-color:rgba(255,255,255,.6);color:#fff}
+.hero-stats{display:flex;gap:2.5rem;margin-top:3.5rem;flex-wrap:wrap;justify-content:center;padding-top:2.5rem;border-top:1px solid rgba(255,255,255,.08);width:100%;max-width:700px}
+.hs-num{font-family:'Playfair Display',serif;font-size:2.2rem;font-weight:700;color:var(--gold)}
+.hs-lbl{font-size:.78rem;color:rgba(255,255,255,.45);margin-top:.25rem}
+
+/* COUNTDOWN */
+.cd-bar{display:flex;align-items:center;justify-content:center;gap:2rem;padding:1.2rem 5%;background:rgba(232,184,75,.08);border-top:1px solid rgba(232,184,75,.15);border-bottom:1px solid rgba(232,184,75,.15);flex-wrap:wrap}
+.cd-lbl{color:rgba(255,255,255,.5);font-size:.8rem;font-weight:600;display:flex;align-items:center;gap:.4rem}
+.cd-timers{display:flex;gap:1rem;align-items:center}
+.cd-unit{text-align:center}
+.cd-num{font-family:'Playfair Display',serif;font-size:2rem;font-weight:700;color:var(--gold);line-height:1}
+.cd-sub{font-size:.65rem;color:rgba(255,255,255,.4);text-transform:uppercase;letter-spacing:.08em;margin-top:.2rem}
+.cd-sep{color:var(--gold);font-size:1.4rem;font-weight:700;padding-bottom:.4rem}
+
+/* SECTIONS */
+section{padding:5rem 5%}
+.sec-badge{display:inline-flex;align-items:center;gap:.4rem;background:rgba(232,184,75,.1);border:1px solid rgba(232,184,75,.25);color:var(--gold);padding:.3rem .85rem;border-radius:20px;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.08em;margin-bottom:1rem}
+.sec-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,2.6rem);color:var(--navy);line-height:1.2;margin-bottom:.85rem}
+.sec-title.light{color:#fff}
+.sec-sub{font-size:.95rem;color:var(--gray);line-height:1.7;max-width:560px}
+.sec-sub.light{color:rgba(255,255,255,.55)}
+
+/* JALUR */
+.jalur-section{background:var(--cream)}
+.jalur-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.25rem;margin-top:2.5rem}
+.jalur-card{background:var(--white);border:1px solid var(--border);border-radius:14px;padding:1.5rem;transition:transform .2s,box-shadow .2s}
+.jalur-card:hover{transform:translateY(-4px);box-shadow:0 12px 32px rgba(0,0,0,.1)}
+.jc-icon{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:1.3rem;margin-bottom:1rem}
+.jc-title{font-weight:700;font-size:.95rem;color:var(--navy);margin-bottom:.35rem}
+.jc-kuota{font-size:.75rem;font-weight:700;color:var(--gold);margin-bottom:.65rem}
+.jc-desc{font-size:.8rem;color:var(--gray);line-height:1.6}
+
+/* ALUR */
+.alur-section{background:var(--navy)}
+.timeline{display:flex;flex-direction:column;margin-top:2.5rem;max-width:680px}
+.tl-item{display:flex;gap:1.5rem;opacity:0;transform:translateX(-24px);transition:opacity .5s,transform .5s}
+.tl-item.visible{opacity:1;transform:translateX(0)}
+.tl-left{display:flex;flex-direction:column;align-items:center;width:44px;flex-shrink:0}
+.tl-circle{width:44px;height:44px;border-radius:50%;background:rgba(232,184,75,.12);border:2px solid rgba(232,184,75,.3);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1rem;flex-shrink:0;z-index:1}
+.tl-line{flex:1;width:2px;background:rgba(232,184,75,.12);margin:4px 0}
+.tl-item:last-child .tl-line{display:none}
+.tl-body{padding:.1rem 0 2rem}
+.tl-step{font-size:.68rem;font-weight:800;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.35rem}
+.tl-title{font-weight:700;font-size:1rem;color:#fff;margin-bottom:.35rem}
+.tl-desc{font-size:.82rem;color:rgba(255,255,255,.5);line-height:1.6}
+.tl-date{display:inline-flex;align-items:center;gap:.35rem;background:rgba(232,184,75,.1);color:var(--gold);padding:.2rem .65rem;border-radius:6px;font-size:.73rem;font-weight:600;margin-top:.5rem}
+
+/* SYARAT */
+.syarat-section{background:var(--white)}
+.syarat-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin:2rem 0 1.5rem}
+.stab{padding:.5rem 1.2rem;border-radius:8px;font-size:.82rem;font-weight:600;cursor:pointer;border:1.5px solid var(--border);background:var(--white);color:var(--gray);transition:all .2s}
+.stab.active{background:var(--navy);color:var(--gold);border-color:var(--navy)}
+.syarat-panel{display:none}
+.syarat-panel.active{display:block}
+.syarat-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.syarat-card{background:var(--cream);border:1px solid var(--border);border-radius:12px;padding:1.2rem}
+.syarat-card h4{font-size:.85rem;font-weight:700;color:var(--navy);margin-bottom:.75rem;display:flex;align-items:center;gap:.5rem}
+.syarat-list{list-style:none;display:flex;flex-direction:column;gap:.45rem}
+.syarat-list li{font-size:.8rem;color:var(--gray);display:flex;align-items:flex-start;gap:.6rem;line-height:1.5}
+.si{color:var(--gold);flex-shrink:0;margin-top:.1rem;font-size:.85rem}
+
+/* FORM */
+.form-section{background:var(--navy)}
+.form-wrap{max-width:700px;margin:2.5rem auto 0}
+.form-disabled{display:none;text-align:center;padding:3rem 2rem;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;margin:2.5rem auto 0;max-width:700px}
+.form-disabled.show{display:block}
+.form-disabled i{font-size:2.5rem;color:var(--gold);display:block;margin-bottom:.75rem}
+.form-disabled h3{color:#fff;font-family:'Playfair Display',serif;margin-bottom:.5rem}
+.form-disabled p{color:rgba(255,255,255,.5);font-size:.85rem}
+.form-steps{display:flex;align-items:center;justify-content:center;margin-bottom:2rem;gap:0}
+.step-item{display:flex;flex-direction:column;align-items:center;position:relative;flex:1}
+.step-item:not(:last-child)::after{content:'';position:absolute;top:16px;left:50%;right:-50%;height:2px;background:rgba(255,255,255,.12);z-index:0}
+.step-item.done::after,.step-item.active::after{background:var(--gold)}
+.step-circle{width:32px;height:32px;border-radius:50%;z-index:1;background:rgba(255,255,255,.1);border:2px solid rgba(255,255,255,.2);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700;color:rgba(255,255,255,.4);transition:all .3s}
+.step-item.active .step-circle{background:var(--gold);border-color:var(--gold);color:var(--navy)}
+.step-item.done .step-circle{background:var(--green);border-color:var(--green);color:#fff}
+.step-label{font-size:.65rem;color:rgba(255,255,255,.4);margin-top:.35rem;font-weight:500;text-align:center;max-width:70px}
+.step-item.active .step-label{color:var(--gold)}
+.form-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:2rem;backdrop-filter:blur(12px)}
+.form-panel{display:none}
+.form-panel.active{display:block}
+.fp-title{font-family:'Playfair Display',serif;font-size:1.25rem;color:#fff;margin-bottom:.35rem}
+.fp-sub{font-size:.8rem;color:rgba(255,255,255,.45);margin-bottom:1.5rem}
+.fg{margin-bottom:1.1rem}
+.fg label{display:block;font-size:.72rem;font-weight:700;color:rgba(255,255,255,.5);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.38rem}
+.fg input,.fg select,.fg textarea{width:100%;padding:.65rem .9rem;background:rgba(255,255,255,.06);border:1.5px solid rgba(255,255,255,.12);border-radius:9px;color:#fff;font-size:.88rem;font-family:inherit;transition:border-color .2s,box-shadow .2s}
+.fg input::placeholder,.fg textarea::placeholder{color:rgba(255,255,255,.28)}
+.fg select option{background:var(--navy);color:#fff}
+.fg input:focus,.fg select:focus,.fg textarea:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px rgba(232,184,75,.18)}
+.fg input.err{border-color:#dc2626!important;box-shadow:0 0 0 2px rgba(220,38,38,.2)!important}
+.err-hint{display:none;font-size:.7rem;color:#f87171;margin-top:.3rem}
+.err-hint.show{display:block}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.file-upload{border:2px dashed rgba(255,255,255,.15);border-radius:10px;padding:1.2rem;text-align:center;cursor:pointer;transition:border-color .2s}
+.file-upload:hover{border-color:rgba(232,184,75,.4)}
+.file-upload p{font-size:.8rem;color:rgba(255,255,255,.4);margin-top:.4rem}
+.file-upload.uploaded{border-color:var(--green);background:rgba(22,163,74,.05)}
+.form-nav{display:flex;justify-content:space-between;margin-top:1.5rem;gap:.75rem}
+.btn-next{background:var(--gold);color:var(--navy);padding:.65rem 1.75rem;border:none;border-radius:9px;font-weight:700;cursor:pointer;font-size:.9rem;display:inline-flex;align-items:center;gap:.4rem;transition:background .2s;font-family:inherit}
+.btn-next:hover{background:var(--gold2)}
+.btn-back{background:transparent;color:rgba(255,255,255,.5);padding:.65rem 1.25rem;border:1.5px solid rgba(255,255,255,.15);border-radius:9px;font-weight:600;cursor:pointer;font-size:.9rem;font-family:inherit;transition:all .2s}
+.btn-back:hover{border-color:rgba(255,255,255,.4);color:rgba(255,255,255,.8)}
+.toast-err{position:fixed;top:80px;left:50%;transform:translateX(-50%);background:#dc2626;color:#fff;padding:.65rem 1.4rem;border-radius:9px;font-size:.82rem;font-weight:600;z-index:9999;display:none;align-items:center;gap:.5rem;box-shadow:0 4px 16px rgba(0,0,0,.25)}
+.toast-err.show{display:flex;animation:toastIn .3s ease}
+@keyframes toastIn{from{opacity:0;transform:translateX(-50%) translateY(-20px)}to{opacity:1;transform:translateX(-50%) translateY(0)}}
+.success-msg{text-align:center;padding:2rem 0}
+.success-icon{width:72px;height:72px;background:var(--green);border-radius:50%;display:flex;align-items:center;justify-content:center;margin:0 auto 1.25rem;font-size:2rem;color:#fff}
+.success-msg h3{font-family:'Playfair Display',serif;font-size:1.5rem;color:#fff;margin-bottom:.5rem}
+.success-msg p{font-size:.85rem;color:rgba(255,255,255,.5);margin-bottom:.5rem}
+.nomor-daftar{display:inline-block;background:rgba(232,184,75,.1);border:1px solid rgba(232,184,75,.3);color:var(--gold);font-family:'DM Sans',monospace;font-size:1rem;font-weight:700;padding:.5rem 1.5rem;border-radius:8px;letter-spacing:.08em;margin:.75rem 0}
+
+/* PENGUMUMAN */
+.pg-section{background:var(--white)}
+.pg-list{display:flex;flex-direction:column;gap:1rem;margin-top:1.5rem}
+.pg-card{border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.pg-head{display:flex;align-items:center;justify-content:space-between;padding:.85rem 1.1rem;background:var(--cream);gap:.75rem;flex-wrap:wrap}
+.pg-head h4{font-size:.88rem;font-weight:700;color:var(--navy);flex:1;display:flex;align-items:center;gap:.5rem}
+.pg-tgl{background:var(--navy);color:var(--gold);font-size:.65rem;font-weight:700;padding:.2rem .6rem;border-radius:20px;white-space:nowrap}
+.pg-body{padding:.9rem 1.1rem;font-size:.83rem;color:var(--gray);line-height:1.7}
+.pg-empty{text-align:center;padding:2.5rem;color:var(--gray);font-size:.85rem}
+
+/* CEK STATUS */
+.cek-section{background:var(--cream)}
+.cek-box{max-width:560px;margin:2rem auto 0}
+.cek-row{display:flex;gap:.65rem}
+.cek-row input{flex:1;padding:.75rem 1rem;border:1.5px solid var(--border);border-radius:9px;font-size:.88rem;font-family:inherit;transition:border-color .2s;background:var(--white)}
+.cek-row input:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(10,22,40,.1)}
+.cek-btn{padding:.75rem 1.4rem;background:var(--navy);color:var(--gold);border:none;border-radius:9px;font-weight:700;cursor:pointer;font-family:inherit;font-size:.88rem;display:flex;align-items:center;gap:.4rem;white-space:nowrap}
+.cek-btn:hover{background:#1d3461}
+.cek-result{margin-top:1.25rem;display:none}
+.cek-result.show{display:block}
+.cek-card{background:var(--white);border-radius:12px;border:1px solid var(--border);overflow:hidden}
+.cek-card-head{padding:.85rem 1.1rem;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border);flex-wrap:wrap;gap:.5rem}
+.cek-card-head strong{font-size:.88rem;font-weight:700;color:var(--navy)}
+.cek-badge{padding:.25rem .75rem;border-radius:20px;font-size:.75rem;font-weight:700}
+.cek-grid{display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1.5rem;padding:1rem 1.1rem}
+.cek-field p{font-size:.68rem;font-weight:700;color:var(--gray);text-transform:uppercase;letter-spacing:.07em;margin-bottom:.2rem}
+.cek-field span{font-size:.84rem;font-weight:600;color:var(--text)}
+.cek-info{text-align:center;padding:1.5rem;color:var(--gray);font-size:.85rem}
+.cek-info i{font-size:1.8rem;color:var(--border);display:block;margin-bottom:.5rem}
+
+/* FAQ */
+.faq-section{background:var(--cream)}
+.faq-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem;margin-top:2rem}
+.faq-item{background:var(--white);border:1px solid var(--border);border-radius:12px;overflow:hidden}
+.faq-q{width:100%;background:none;border:none;padding:1.1rem 1.25rem;display:flex;align-items:center;justify-content:space-between;gap:.75rem;cursor:pointer;text-align:left;font-family:inherit}
+.faq-q span{font-size:.85rem;font-weight:600;color:var(--navy);line-height:1.4;flex:1}
+.faq-arrow{color:var(--gray);transition:transform .3s;flex-shrink:0;font-size:1rem}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease;font-size:.82rem;color:var(--gray);line-height:1.7}
+.faq-item.open .faq-a{max-height:300px}
+.faq-a-inner{padding:0 1.25rem 1.1rem}
+
+/* KONTAK */
+.kontak-section{background:var(--navy);padding:5rem 5%}
+.kontak-inner{display:grid;grid-template-columns:1fr 1.4fr;gap:4rem;align-items:center}
+.kontak-info{display:flex;flex-direction:column;gap:1.25rem;margin-top:1.5rem}
+.ki-item{display:flex;align-items:flex-start;gap:.85rem}
+.ki-icon{width:36px;height:36px;min-width:36px;border-radius:9px;background:rgba(232,184,75,.12);border:1px solid rgba(232,184,75,.2);display:flex;align-items:center;justify-content:center;color:var(--gold);font-size:1rem}
+.ki-text strong{display:block;font-size:.83rem;color:#fff;font-weight:600}
+.ki-text span{font-size:.78rem;color:rgba(255,255,255,.45)}
+.map-box{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1);border-radius:14px;height:280px;display:flex;flex-direction:column;align-items:center;justify-content:center;color:rgba(255,255,255,.25);gap:.5rem;font-size:.85rem}
+.map-box i{font-size:2.5rem;margin-bottom:.25rem}
+
+/* FOOTER */
+footer{background:#060e1b;padding:2rem 5%;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;border-top:1px solid rgba(255,255,255,.06)}
+.footer-brand{display:flex;align-items:center;gap:.65rem}
+.footer-copy{font-size:.75rem;color:rgba(255,255,255,.25);text-align:right}
+
+/* RESPONSIVE */
+@media(max-width:1024px){.jalur-grid{grid-template-columns:repeat(2,1fr)}.kontak-inner{grid-template-columns:1fr;gap:2.5rem}}
+@media(max-width:768px){
+  .nav-links,.nav-cta{display:none}.nav-ham{display:block}
+  section{padding:4rem 4%}.hero{padding:6.5rem 4% 3rem}
+  .jalur-grid{grid-template-columns:1fr 1fr}.faq-grid{grid-template-columns:1fr}
+  .syarat-grid{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}
+  .form-card{padding:1.4rem 1rem}.hero-stats{gap:1.5rem}
+  footer{flex-direction:column;text-align:center}.footer-copy{text-align:center}
+}
+@media(max-width:480px){
+  .hero h1{font-size:1.9rem}.hero-btns{flex-direction:column;align-items:stretch}
+  .btn-gold,.btn-outline{justify-content:center}.jalur-grid{grid-template-columns:1fr}
+  .cek-row{flex-direction:column}.cd-bar{gap:.75rem}.cd-num{font-size:1.6rem}
+}
+</style>
+</head>
+<body>
+
+<div class="toast-err" id="toastErr"><i class="bi bi-exclamation-circle-fill"></i><span id="toastMsg"></span></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-brand">
+    <div class="nav-logo">SN</div>
+    <div class="nav-name">SMA Negeri 1 Nusantara <small>PPDB 2025/2026</small></div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#jalur">Jalur</a></li>
+    <li><a href="#alur">Alur</a></li>
+    <li><a href="#persyaratan">Syarat</a></li>
+    <li><a href="#pengumuman">Pengumuman</a></li>
+    <li><a href="#cek-status">Cek Status</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#kontak">Kontak</a></li>
+  </ul>
+  <a href="#pendaftaran" class="nav-cta"><i class="bi bi-pencil-square"></i> Daftar</a>
+  <button class="nav-ham" onclick="document.getElementById('mobileNav').classList.toggle('open')"><i class="bi bi-list"></i></button>
+</nav>
+
+<div class="mobile-nav" id="mobileNav">
+  <a href="#jalur" onclick="this.closest('.mobile-nav').classList.remove('open')">Jalur Penerimaan</a>
+  <a href="#alur" onclick="this.closest('.mobile-nav').classList.remove('open')">Alur Pendaftaran</a>
+  <a href="#persyaratan" onclick="this.closest('.mobile-nav').classList.remove('open')">Persyaratan</a>
+  <a href="#pengumuman" onclick="this.closest('.mobile-nav').classList.remove('open')">Pengumuman</a>
+  <a href="#cek-status" onclick="this.closest('.mobile-nav').classList.remove('open')">Cek Status</a>
+  <a href="#faq" onclick="this.closest('.mobile-nav').classList.remove('open')">FAQ</a>
+  <a href="#pendaftaran" onclick="this.closest('.mobile-nav').classList.remove('open')">Daftar Sekarang &rarr;</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-dots"></div>
+  <div class="hero-badge"><i class="bi bi-star-fill"></i> Pendaftaran Resmi PPDB 2025/2026</div>
+  <h1>Raih Masa Depan<br>Bersama <span>SMA Negeri 1</span><br>Nusantara</h1>
+  <p>Penerimaan Peserta Didik Baru Tahun Ajaran 2025/2026 kini dibuka. Daftarkan dirimu sekarang dan jadilah bagian dari keluarga besar SMAN 1 Nusantara.</p>
+  <div class="hero-btns">
+    <a href="#pendaftaran" class="btn-gold"><i class="bi bi-pencil-square"></i> Mulai Pendaftaran</a>
+    <a href="#alur" class="btn-outline"><i class="bi bi-info-circle"></i> Pelajari Selengkapnya</a>
+  </div>
+  <div class="hero-stats">
+    <div><div class="hs-num" id="heroKuota">320</div><div class="hs-lbl">Kuota Tersedia</div></div>
+    <div><div class="hs-num">4</div><div class="hs-lbl">Jalur Penerimaan</div></div>
+    <div><div class="hs-num">6</div><div class="hs-lbl">Tahap Seleksi</div></div>
+    <div><div class="hs-num">2025</div><div class="hs-lbl">Tahun Ajaran</div></div>
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<div style="background:var(--navy)">
+  <div class="cd-bar">
+    <div class="cd-lbl"><i class="bi bi-clock-fill"></i> Penutupan Pendaftaran:</div>
+    <div class="cd-timers">
+      <div class="cd-unit"><div class="cd-num" id="cdH">00</div><div class="cd-sub">Hari</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><div class="cd-num" id="cdJ">00</div><div class="cd-sub">Jam</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><div class="cd-num" id="cdM">00</div><div class="cd-sub">Menit</div></div>
+      <div class="cd-sep">:</div>
+      <div class="cd-unit"><div class="cd-num" id="cdS">00</div><div class="cd-sub">Detik</div></div>
+    </div>
+    <div class="cd-lbl" style="color:var(--gold);font-weight:700">30 Juni 2025</div>
+  </div>
+</div>
+
+<!-- JALUR -->
+<section class="jalur-section" id="jalur">
+  <div class="sec-badge"><i class="bi bi-signpost-split-fill"></i> Jalur Penerimaan</div>
+  <div class="sec-title">Pilih Jalur Pendaftaran Anda</div>
+  <div class="sec-sub">PPDB 2025/2026 membuka 4 jalur penerimaan sesuai Permendikbud. Pilih jalur yang sesuai kondisi Anda.</div>
+  <div class="jalur-grid">
+    <div class="jalur-card"><div class="jc-icon" style="background:#EEF2FF;color:#4F46E5"><i class="bi bi-geo-alt-fill"></i></div><div class="jc-title">Jalur Zonasi</div><div class="jc-kuota">Kuota 50% &mdash; 160 Kursi</div><div class="jc-desc">Untuk calon peserta didik yang berdomisili sesuai zona wilayah sekolah berdasarkan jarak tempat tinggal.</div></div>
+    <div class="jalur-card"><div class="jc-icon" style="background:#FEFCE8;color:#CA8A04"><i class="bi bi-trophy-fill"></i></div><div class="jc-title">Jalur Prestasi</div><div class="jc-kuota">Kuota 30% &mdash; 96 Kursi</div><div class="jc-desc">Untuk calon peserta didik yang memiliki prestasi akademik (nilai rapor) maupun non-akademik (kejuaraan).</div></div>
+    <div class="jalur-card"><div class="jc-icon" style="background:#FDF2F8;color:#9D174D"><i class="bi bi-heart-fill"></i></div><div class="jc-title">Jalur Afirmasi</div><div class="jc-kuota">Kuota 15% &mdash; 48 Kursi</div><div class="jc-desc">Untuk calon peserta didik dari keluarga ekonomi tidak mampu yang terdaftar dalam program bantuan sosial.</div></div>
+    <div class="jalur-card"><div class="jc-icon" style="background:#ECFEFF;color:#0891B2"><i class="bi bi-arrow-left-right"></i></div><div class="jc-title">Jalur Mutasi</div><div class="jc-kuota">Kuota 5% &mdash; 16 Kursi</div><div class="jc-desc">Untuk calon peserta didik yang orang tuanya pindah tugas dari luar wilayah ke dalam wilayah sekolah.</div></div>
+  </div>
+</section>
+
+<!-- ALUR -->
+<section class="alur-section" id="alur">
+  <div style="max-width:700px">
+    <div class="sec-badge"><i class="bi bi-list-ol"></i> Alur Pendaftaran</div>
+    <div class="sec-title light">6 Langkah Mudah Mendaftar</div>
+    <div class="sec-sub light">Ikuti alur pendaftaran berikut dengan seksama untuk memastikan proses PPDB berjalan lancar.</div>
+  </div>
+  <div class="timeline" id="timeline">
+    <div class="tl-item"><div class="tl-left"><div class="tl-circle"><i class="bi bi-person-fill"></i></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-step">Langkah 1</div><div class="tl-title">Pendaftaran Online</div><div class="tl-desc">Isi formulir pendaftaran secara online melalui portal PPDB dengan data diri yang benar dan lengkap.</div><div class="tl-date"><i class="bi bi-calendar3"></i> 8 &mdash; 20 Juni 2025</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-circle"><i class="bi bi-cloud-upload-fill"></i></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-step">Langkah 2</div><div class="tl-title">Unggah Berkas</div><div class="tl-desc">Unggah dokumen persyaratan sesuai jalur yang dipilih. Format file PDF/JPG, maksimal 2MB per dokumen.</div><div class="tl-date"><i class="bi bi-calendar3"></i> 8 &mdash; 20 Juni 2025</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-circle"><i class="bi bi-shield-check"></i></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-step">Langkah 3</div><div class="tl-title">Verifikasi Berkas</div><div class="tl-desc">Panitia PPDB memverifikasi kelengkapan dan keabsahan dokumen dalam waktu 1&mdash;2 hari kerja.</div><div class="tl-date"><i class="bi bi-calendar3"></i> 21 &mdash; 23 Juni 2025</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-circle"><i class="bi bi-clipboard-data-fill"></i></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-step">Langkah 4</div><div class="tl-title">Proses Seleksi</div><div class="tl-desc">Seleksi dilakukan berdasarkan kriteria masing-masing jalur. Hasil seleksi sementara dapat dipantau via portal.</div><div class="tl-date"><i class="bi bi-calendar3"></i> 24 &mdash; 25 Juni 2025</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-circle"><i class="bi bi-megaphone-fill"></i></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-step">Langkah 5</div><div class="tl-title">Pengumuman Hasil</div><div class="tl-desc">Hasil seleksi diumumkan resmi melalui portal PPDB dan papan pengumuman sekolah.</div><div class="tl-date"><i class="bi bi-calendar3"></i> 26 Juni 2025</div></div></div>
+    <div class="tl-item"><div class="tl-left"><div class="tl-circle"><i class="bi bi-patch-check-fill"></i></div><div class="tl-line"></div></div><div class="tl-body"><div class="tl-step">Langkah 6</div><div class="tl-title">Daftar Ulang</div><div class="tl-desc">Peserta diterima wajib daftar ulang dengan membawa dokumen asli ke sekolah.</div><div class="tl-date"><i class="bi bi-calendar3"></i> 27 &mdash; 30 Juni 2025</div></div></div>
+  </div>
+</section>
+
+<!-- SYARAT -->
+<section class="syarat-section" id="persyaratan">
+  <div class="sec-badge"><i class="bi bi-file-earmark-check-fill"></i> Persyaratan</div>
+  <div class="sec-title">Dokumen yang Diperlukan</div>
+  <div class="sec-sub">Siapkan dokumen berikut sebelum mendaftar. Semua diunggah dalam format PDF atau JPG.</div>
+  <div class="syarat-tabs">
+    <div class="stab active" onclick="switchTab(this,'t-umum')"><i class="bi bi-file-earmark"></i> Umum</div>
+    <div class="stab" onclick="switchTab(this,'t-zonasi')"><i class="bi bi-geo-alt"></i> Zonasi</div>
+    <div class="stab" onclick="switchTab(this,'t-prestasi')"><i class="bi bi-trophy"></i> Prestasi</div>
+    <div class="stab" onclick="switchTab(this,'t-afirmasi')"><i class="bi bi-heart"></i> Afirmasi</div>
+  </div>
+  <div>
+    <div class="syarat-panel active" id="t-umum"><div class="syarat-grid"><div class="syarat-card"><h4><i class="bi bi-person-vcard-fill" style="color:var(--gold)"></i> Identitas Diri</h4><ul class="syarat-list"><li><i class="bi bi-check-circle-fill si"></i> Fotokopi Ijazah/SKL SMP/MTs yang dilegalisir</li><li><i class="bi bi-check-circle-fill si"></i> Fotokopi Kartu Keluarga (KK)</li><li><i class="bi bi-check-circle-fill si"></i> Akta Kelahiran asli atau fotokopi</li><li><i class="bi bi-check-circle-fill si"></i> Pas foto terbaru 3x4 (4 lembar)</li></ul></div><div class="syarat-card"><h4><i class="bi bi-book-fill" style="color:var(--gold)"></i> Dokumen Akademik</h4><ul class="syarat-list"><li><i class="bi bi-check-circle-fill si"></i> Rapor semester 1&mdash;5 yang dilegalisir</li><li><i class="bi bi-check-circle-fill si"></i> SKHUN atau pengganti yang sah</li><li><i class="bi bi-check-circle-fill si"></i> Surat Keterangan Berkelakuan Baik</li><li><i class="bi bi-check-circle-fill si"></i> Surat Keterangan Sehat dari dokter</li></ul></div></div></div>
+    <div class="syarat-panel" id="t-zonasi"><div class="syarat-grid"><div class="syarat-card"><h4><i class="bi bi-house-fill" style="color:var(--gold)"></i> Bukti Domisili</h4><ul class="syarat-list"><li><i class="bi bi-check-circle-fill si"></i> Kartu Keluarga (KK) minimal 1 tahun</li><li><i class="bi bi-check-circle-fill si"></i> Surat keterangan domisili dari RT/RW</li><li><i class="bi bi-check-circle-fill si"></i> Fotokopi KTP orang tua/wali</li></ul></div><div class="syarat-card"><h4><i class="bi bi-map-fill" style="color:var(--gold)"></i> Bukti Jarak</h4><ul class="syarat-list"><li><i class="bi bi-check-circle-fill si"></i> Dokumen bukti alamat tempat tinggal resmi</li><li><i class="bi bi-check-circle-fill si"></i> KK sesuai domisili (tidak boleh numpang)</li></ul></div></div></div>
+    <div class="syarat-panel" id="t-prestasi"><div class="syarat-grid"><div class="syarat-card"><h4><i class="bi bi-graph-up" style="color:var(--gold)"></i> Prestasi Akademik</h4><ul class="syarat-list"><li><i class="bi bi-check-circle-fill si"></i> Rapor semester 1&mdash;5 nilai rata-rata min. 80</li><li><i class="bi bi-check-circle-fill si"></i> Sertifikat olimpiade/kompetisi jika ada</li><li><i class="bi bi-check-circle-fill si"></i> Surat pengantar dari sekolah asal</li></ul></div><div class="syarat-card"><h4><i class="bi bi-award-fill" style="color:var(--gold)"></i> Prestasi Non-Akademik</h4><ul class="syarat-list"><li><i class="bi bi-check-circle-fill si"></i> Piagam/sertifikat juara minimal tingkat kab/kota</li><li><i class="bi bi-check-circle-fill si"></i> Dikeluarkan maksimal 3 tahun terakhir</li><li><i class="bi bi-check-circle-fill si"></i> Surat keterangan dari KONI/induk organisasi</li></ul></div></div></div>
+    <div class="syarat-panel" id="t-afirmasi"><div class="syarat-grid"><div class="syarat-card"><h4><i class="bi bi-shield-fill" style="color:var(--gold)"></i> Bukti Ekonomi</h4><ul class="syarat-list"><li><i class="bi bi-check-circle-fill si"></i> Kartu Program Indonesia Pintar (KIP)</li><li><i class="bi bi-check-circle-fill si"></i> Kartu Keluarga Sejahtera (KKS) atau BPNT</li><li><i class="bi bi-check-circle-fill si"></i> Surat Keterangan Tidak Mampu dari kelurahan</li></ul></div><div class="syarat-card"><h4><i class="bi bi-people-fill" style="color:var(--gold)"></i> Data Keluarga</h4><ul class="syarat-list"><li><i class="bi bi-check-circle-fill si"></i> Kartu Keluarga (KK) terbaru</li><li><i class="bi bi-check-circle-fill si"></i> Surat pernyataan orang tua/wali bermaterai</li></ul></div></div></div>
+  </div>
+</section>
+
+<!-- FORM -->
+<section class="form-section" id="pendaftaran">
+  <div style="text-align:center;margin-bottom:.5rem">
+    <div class="sec-badge"><i class="bi bi-pencil-square"></i> Formulir Online</div>
+    <div class="sec-title light">Formulir Pendaftaran PPDB 2025/2026</div>
+    <div class="sec-sub light" style="margin:0 auto">Isi formulir dengan data benar dan lengkap. Pastikan semua berkas disiapkan.</div>
+  </div>
+
+  <div class="form-disabled" id="formDisabled">
+    <i class="bi bi-lock-fill"></i>
+    <h3 id="fdTitle">Pendaftaran Ditutup</h3>
+    <p id="fdMsg">Periode pendaftaran belum dibuka atau sudah berakhir. Pantau pengumuman resmi dari sekolah.</p>
+  </div>
+
+  <div class="form-wrap" id="formWrap">
+    <div class="form-steps">
+      <div class="step-item active" id="si-1"><div class="step-circle" id="sc-1">1</div><div class="step-label">Data Diri</div></div>
+      <div class="step-item" id="si-2"><div class="step-circle" id="sc-2">2</div><div class="step-label">Asal Sekolah</div></div>
+      <div class="step-item" id="si-3"><div class="step-circle" id="sc-3">3</div><div class="step-label">Upload Berkas</div></div>
+      <div class="step-item" id="si-4"><div class="step-circle" id="sc-4">4</div><div class="step-label">Konfirmasi</div></div>
+    </div>
+    <div class="form-card">
+      <div class="form-panel active" id="p1">
+        <div class="fp-title">Data Diri Calon Peserta</div>
+        <div class="fp-sub">Isi sesuai dokumen resmi (KK, Akta Kelahiran)</div>
+        <div class="form-row">
+          <div class="fg"><label>Nama Lengkap *</label><input type="text" id="i-nama" placeholder="Sesuai ijazah"><div class="err-hint" id="e-nama">Nama wajib diisi</div></div>
+          <div class="fg"><label>NIK *</label><input type="text" id="i-nik" placeholder="16 digit NIK" maxlength="16"><div class="err-hint" id="e-nik">NIK harus 16 digit</div></div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Tempat Lahir *</label><input type="text" id="i-tl" placeholder="Kota/Kabupaten"><div class="err-hint" id="e-tl">Wajib diisi</div></div>
+          <div class="fg"><label>Tanggal Lahir *</label><input type="date" id="i-tgl"><div class="err-hint" id="e-tgl">Wajib diisi</div></div>
+        </div>
+        <div class="form-row">
+          <div class="fg"><label>Jenis Kelamin *</label><select id="i-jk"><option value="">-- Pilih --</option><option>Laki-laki</option><option>Perempuan</option></select><div class="err-hint" id="e-jk">Wajib dipilih</div></div>
+          <div class="fg"><label>Agama *</label><select id="i-agama"><option value="">-- Pilih --</option><option>Islam</option><option>Kristen</option><option>Katolik</option><option>Hindu</option><option>Buddha</option><option>Konghucu</option></select><div class="err-hint" id="e-agama">Wajib dipilih</div></div>
+        </div>
+        <div class="fg"><label>Alamat Lengkap *</label><textarea id="i-alamat" rows="2" placeholder="Jalan, RT/RW, Kelurahan, Kecamatan"></textarea><div class="err-hint" id="e-alamat">Alamat wajib diisi</div></div>
+        <div class="form-row">
+          <div class="fg"><label>No. HP Aktif *</label><input type="tel" id="i-hp" placeholder="08xxxxxxxxxx"><div class="err-hint" id="e-hp">Format HP tidak valid</div></div>
+          <div class="fg"><label>Email *</label><input type="email" id="i-email" placeholder="email@contoh.com"><div class="err-hint" id="e-email">Format email tidak valid</div></div>
+        </div>
+        <div class="form-nav"><span></span><button class="btn-next" onclick="lanjut(1)">Lanjut <i class="bi bi-arrow-right"></i></button></div>
+      </div>
+      <div class="form-panel" id="p2">
+        <div class="fp-title">Data Asal Sekolah</div>
+        <div class="fp-sub">Data SMP/MTs tempat Anda menempuh pendidikan sebelumnya</div>
+        <div class="fg"><label>Nama SMP/MTs *</label><input type="text" id="i-smp" placeholder="Nama lengkap sekolah"><div class="err-hint" id="e-smp">Wajib diisi</div></div>
+        <div class="form-row">
+          <div class="fg"><label>Kota/Kabupaten *</label><input type="text" id="i-kota" placeholder="Lokasi sekolah"><div class="err-hint" id="e-kota">Wajib diisi</div></div>
+          <div class="fg"><label>Tahun Lulus *</label><select id="i-lulus"><option value="">-- Pilih --</option><option>2025</option><option>2024</option><option>2023</option></select><div class="err-hint" id="e-lulus">Wajib dipilih</div></div>
+        </div>
+        <div class="fg"><label>NISN *</label><input type="text" id="i-nisn" placeholder="10 digit NISN" maxlength="10"><div class="err-hint" id="e-nisn">NISN wajib diisi</div></div>
+        <div class="form-row">
+          <div class="fg"><label>No. Ijazah *</label><input type="text" id="i-ijazah" placeholder="Nomor seri ijazah"><div class="err-hint" id="e-ijazah">Wajib diisi</div></div>
+          <div class="fg"><label>Rata-rata Nilai Rapor *</label><input type="number" id="i-rapor" placeholder="0 - 100" min="0" max="100" step="0.01"><div class="err-hint" id="e-rapor">Nilai harus 0&mdash;100</div></div>
+        </div>
+        <div class="form-nav"><button class="btn-back" onclick="showPanel(1)"><i class="bi bi-arrow-left"></i> Kembali</button><button class="btn-next" onclick="lanjut(2)">Lanjut <i class="bi bi-arrow-right"></i></button></div>
+      </div>
+      <div class="form-panel" id="p3">
+        <div class="fp-title">Upload Berkas</div>
+        <div class="fp-sub">Upload dokumen dalam format PDF atau JPG, maksimal 2MB per file</div>
+        <div class="fg"><label>Jalur Pendaftaran *</label><select id="i-jalur"><option value="">-- Pilih Jalur --</option><option>Zonasi</option><option>Prestasi Akademik</option><option>Prestasi Non-Akademik</option><option>Afirmasi</option><option>Mutasi</option></select><div class="err-hint" id="e-jalur">Wajib dipilih</div></div>
+        <div class="fg"><label>Ijazah / SKL *</label><div class="file-upload" id="fu-f1" onclick="document.getElementById('i-f1').click()"><i class="bi bi-cloud-upload-fill" style="font-size:1.75rem;color:rgba(255,255,255,.25)"></i><p>Klik untuk memilih file (PDF/JPG, maks. 2MB)</p><input type="file" id="i-f1" accept=".pdf,.jpg,.jpeg" style="display:none" onchange="onFile(this,'f1')"></div><div class="err-hint" id="e-f1">File wajib diunggah</div></div>
+        <div class="fg"><label>Kartu Keluarga *</label><div class="file-upload" id="fu-f2" onclick="document.getElementById('i-f2').click()"><i class="bi bi-cloud-upload-fill" style="font-size:1.75rem;color:rgba(255,255,255,.25)"></i><p>Klik untuk memilih file (PDF/JPG, maks. 2MB)</p><input type="file" id="i-f2" accept=".pdf,.jpg,.jpeg" style="display:none" onchange="onFile(this,'f2')"></div><div class="err-hint" id="e-f2">File wajib diunggah</div></div>
+        <div class="fg"><label>Rapor (Semester 1-5) *</label><div class="file-upload" id="fu-f3" onclick="document.getElementById('i-f3').click()"><i class="bi bi-cloud-upload-fill" style="font-size:1.75rem;color:rgba(255,255,255,.25)"></i><p>Klik untuk memilih file (PDF/JPG, maks. 2MB)</p><input type="file" id="i-f3" accept=".pdf,.jpg,.jpeg" style="display:none" onchange="onFile(this,'f3')"></div><div class="err-hint" id="e-f3">File wajib diunggah</div></div>
+        <div class="fg"><label>Pas Foto 3x4 *</label><div class="file-upload" id="fu-f4" onclick="document.getElementById('i-f4').click()"><i class="bi bi-cloud-upload-fill" style="font-size:1.75rem;color:rgba(255,255,255,.25)"></i><p>Klik untuk memilih file (JPG, maks. 1MB)</p><input type="file" id="i-f4" accept=".jpg,.jpeg" style="display:none" onchange="onFile(this,'f4')"></div><div class="err-hint" id="e-f4">Foto wajib diunggah</div></div>
+        <div class="form-nav"><button class="btn-back" onclick="showPanel(2)"><i class="bi bi-arrow-left"></i> Kembali</button><button class="btn-next" onclick="lanjut(3)">Lanjut <i class="bi bi-arrow-right"></i></button></div>
+      </div>
+      <div class="form-panel" id="p4">
+        <div class="fp-title">Konfirmasi Data</div>
+        <div class="fp-sub">Periksa kembali data Anda sebelum mengirim</div>
+        <div style="background:rgba(232,184,75,.06);border:1px solid rgba(232,184,75,.2);border-radius:10px;padding:1.2rem;margin-bottom:1.25rem">
+          <div id="ringkasan" style="display:grid;grid-template-columns:1fr 1fr;gap:.5rem 1.5rem;font-size:.82rem"></div>
+        </div>
+        <label style="display:flex;align-items:flex-start;gap:.65rem;cursor:pointer;margin-bottom:1.5rem">
+          <input type="checkbox" id="i-setuju" style="width:auto;margin-top:.15rem;accent-color:var(--gold)">
+          <span style="color:rgba(255,255,255,.6);font-size:.82rem;line-height:1.6">Saya menyatakan bahwa semua data yang diisi adalah benar dan dapat dipertanggungjawabkan.</span>
+        </label>
+        <div class="form-nav">
+          <button class="btn-back" onclick="showPanel(3)"><i class="bi bi-arrow-left"></i> Kembali</button>
+          <button class="btn-next" onclick="kirim()" style="background:var(--green);box-shadow:0 4px 14px rgba(22,163,74,.35)"><i class="bi bi-send-fill"></i> Kirim Pendaftaran</button>
+        </div>
+      </div>
+      <div class="form-panel" id="p5">
+        <div class="success-msg">
+          <div class="success-icon"><i class="bi bi-check-lg"></i></div>
+          <h3>Pendaftaran Berhasil!</h3>
+          <p>Nomor pendaftaran Anda:</p>
+          <div class="nomor-daftar" id="nomorDaftar">PPDB-2025-00000</div>
+          <p id="successExtra">Simpan nomor ini untuk mengecek status. Panitia akan menghubungi Anda dalam 1-2 hari kerja.</p>
+          <button class="btn-next" onclick="resetForm()" style="margin-top:1.5rem"><i class="bi bi-arrow-counterclockwise"></i> Daftar Lagi</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PENGUMUMAN -->
+<section class="pg-section" id="pengumuman">
+  <div class="sec-badge"><i class="bi bi-megaphone-fill"></i> Pengumuman Resmi</div>
+  <div class="sec-title">Pengumuman PPDB 2025/2026</div>
+  <div class="pg-list" id="pgList">
+    <div class="pg-empty"><i class="bi bi-info-circle" style="font-size:1.5rem;display:block;margin-bottom:.4rem;color:var(--border)"></i>Belum ada pengumuman resmi.</div>
+  </div>
+</section>
+
+<!-- CEK STATUS -->
+<section class="cek-section" id="cek-status">
+  <div class="sec-badge"><i class="bi bi-search"></i> Cek Status</div>
+  <div class="sec-title">Cek Status Pendaftaran</div>
+  <div class="sec-sub">Masukkan nomor pendaftaran atau nama lengkap untuk melihat status terkini.</div>
+  <div class="cek-box">
+    <div class="cek-row">
+      <input type="text" id="cekInput" placeholder="Nomor pendaftaran atau nama..." onkeydown="if(event.key==='Enter')cekStatus()">
+      <button class="cek-btn" onclick="cekStatus()"><i class="bi bi-search"></i> Cek</button>
+    </div>
+    <div class="cek-result" id="cekResult"></div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq-section" id="faq">
+  <div class="sec-badge"><i class="bi bi-question-circle-fill"></i> FAQ</div>
+  <div class="sec-title">Pertanyaan yang Sering Diajukan</div>
+  <div class="faq-grid">
+    <div class="faq-item"><button class="faq-q"><span>Apakah pendaftaran PPDB bisa dilakukan lebih dari satu jalur?</span><i class="bi bi-chevron-down faq-arrow"></i></button><div class="faq-a"><div class="faq-a-inner">Tidak. Setiap calon peserta didik hanya diperbolehkan mendaftar pada satu jalur saja.</div></div></div>
+    <div class="faq-item"><button class="faq-q"><span>Berapa batas waktu untuk menyelesaikan proses pendaftaran?</span><i class="bi bi-chevron-down faq-arrow"></i></button><div class="faq-a"><div class="faq-a-inner">Pendaftaran dibuka mulai 8 Juni hingga 20 Juni 2025. Pastikan Anda menyelesaikan pendaftaran sebelum batas waktu.</div></div></div>
+    <div class="faq-item"><button class="faq-q"><span>Bagaimana cara mengecek status verifikasi berkas saya?</span><i class="bi bi-chevron-down faq-arrow"></i></button><div class="faq-a"><div class="faq-a-inner">Status dapat dicek melalui section "Cek Status" di halaman ini menggunakan nomor pendaftaran atau nama lengkap.</div></div></div>
+    <div class="faq-item"><button class="faq-q"><span>Apa yang harus dilakukan jika berkas dinyatakan tidak lengkap?</span><i class="bi bi-chevron-down faq-arrow"></i></button><div class="faq-a"><div class="faq-a-inner">Anda akan mendapat notifikasi beserta alasan. Anda dapat melengkapi dan mengunggah ulang selama masa pendaftaran masih berlangsung.</div></div></div>
+    <div class="faq-item"><button class="faq-q"><span>Apakah nilai rapor satu-satunya penentu penerimaan?</span><i class="bi bi-chevron-down faq-arrow"></i></button><div class="faq-a"><div class="faq-a-inner">Bergantung jalur yang dipilih. Zonasi mengutamakan jarak domisili. Prestasi mempertimbangkan nilai rapor atau sertifikat. Afirmasi tidak mempertimbangkan nilai rapor.</div></div></div>
+    <div class="faq-item"><button class="faq-q"><span>Dokumen apa yang perlu dibawa saat daftar ulang?</span><i class="bi bi-chevron-down faq-arrow"></i></button><div class="faq-a"><div class="faq-a-inner">Ijazah asli, KK asli, Akta kelahiran asli, pas foto 3x4 (4 lembar), dan dokumen jalur terkait untuk diverifikasi panitia.</div></div></div>
+  </div>
+</section>
+
+<!-- KONTAK -->
+<section class="kontak-section" id="kontak">
+  <div class="kontak-inner">
+    <div>
+      <div class="sec-badge"><i class="bi bi-telephone-fill"></i> Hubungi Kami</div>
+      <div class="sec-title light">Ada Pertanyaan?<br>Kami Siap Membantu</div>
+      <div class="sec-sub light">Tim panitia PPDB kami siap membantu selama jam kerja.</div>
+      <div class="kontak-info">
+        <div class="ki-item"><div class="ki-icon"><i class="bi bi-geo-alt-fill"></i></div><div class="ki-text"><strong>Alamat Sekolah</strong><span>Jl. Pendidikan No. 1, Kecamatan Nusantara</span></div></div>
+        <div class="ki-item"><div class="ki-icon"><i class="bi bi-telephone-fill"></i></div><div class="ki-text"><strong>Telepon</strong><span>(021) 555-1234</span></div></div>
+        <div class="ki-item"><div class="ki-icon"><i class="bi bi-envelope-fill"></i></div><div class="ki-text"><strong>Email PPDB</strong><span>ppdb@sman1nusantara.sch.id</span></div></div>
+        <div class="ki-item"><div class="ki-icon"><i class="bi bi-clock-fill"></i></div><div class="ki-text"><strong>Jam Layanan</strong><span>Senin&mdash;Jumat, 07.30&mdash;16.00 WIB</span></div></div>
+      </div>
+    </div>
+    <div class="map-box"><i class="bi bi-map-fill"></i><span>Peta Lokasi Sekolah</span><small style="font-size:.72rem">Embed Google Maps di sini</small></div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand"><div class="nav-logo">SN</div><div class="nav-name">SMA Negeri 1 Nusantara <small>PPDB 2025/2026</small></div></div>
+  <div class="footer-copy">&copy; 2025 SMA Negeri 1 Nusantara. Hak cipta dilindungi.<br><span style="font-size:.68rem">Sistem PPDB Resmi</span></div>
+</footer>
+
+<script>
+// Countdown
+(function tick(){
+  var deadline=new Date('2025-06-30T23:59:59');
+  function upd(){
+    var diff=Math.max(0,deadline-new Date());
+    var pad=function(n){return String(Math.floor(n)).padStart(2,'0');};
+    document.getElementById('cdH').textContent=pad(diff/86400000);
+    document.getElementById('cdJ').textContent=pad((diff%86400000)/3600000);
+    document.getElementById('cdM').textContent=pad((diff%3600000)/60000);
+    document.getElementById('cdS').textContent=pad((diff%60000)/1000);
+  }
+  upd(); setInterval(upd,1000);
+})();
+
+// Syarat tabs
+function switchTab(el,id){
+  document.querySelectorAll('.stab').forEach(function(t){t.classList.remove('active');});
+  document.querySelectorAll('.syarat-panel').forEach(function(p){p.classList.remove('active');});
+  el.classList.add('active'); document.getElementById(id).classList.add('active');
+}
+
+// FAQ
+document.querySelectorAll('.faq-q').forEach(function(btn){
+  btn.addEventListener('click',function(){
+    var item=btn.closest('.faq-item'),was=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open');});
+    if(!was) item.classList.add('open');
+  });
+});
+
+// File upload
+function onFile(inp,id){
+  var fu=document.getElementById('fu-'+id);
+  if(inp.files[0]){
+    fu.classList.add('uploaded');
+    fu.querySelector('p').textContent=inp.files[0].name;
+    fu.querySelector('i').className='bi bi-file-earmark-check-fill';
+    fu.querySelector('i').style.color='var(--green)';
+    document.getElementById('e-'+id).classList.remove('show');
+  }
+}
+
+// Validasi
+var FIELDS={
+  1:[{id:'i-nama',e:'e-nama',ok:function(v){return v.trim().length>=2;},msg:'Nama wajib diisi'},
+     {id:'i-nik',e:'e-nik',ok:function(v){return /^\d{16}$/.test(v.trim());},msg:'NIK harus 16 digit'},
+     {id:'i-tl',e:'e-tl',ok:function(v){return v.trim().length>0;},msg:'Wajib diisi'},
+     {id:'i-tgl',e:'e-tgl',ok:function(v){return v.length>0;},msg:'Wajib diisi'},
+     {id:'i-jk',e:'e-jk',ok:function(v){return v!=='';},msg:'Wajib dipilih'},
+     {id:'i-agama',e:'e-agama',ok:function(v){return v!=='';},msg:'Wajib dipilih'},
+     {id:'i-alamat',e:'e-alamat',ok:function(v){return v.trim().length>=5;},msg:'Wajib diisi'},
+     {id:'i-hp',e:'e-hp',ok:function(v){return /^0\d{8,}$/.test(v.trim());},msg:'Format tidak valid'},
+     {id:'i-email',e:'e-email',ok:function(v){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v.trim());},msg:'Format tidak valid'}],
+  2:[{id:'i-smp',e:'e-smp',ok:function(v){return v.trim().length>0;},msg:'Wajib diisi'},
+     {id:'i-kota',e:'e-kota',ok:function(v){return v.trim().length>0;},msg:'Wajib diisi'},
+     {id:'i-lulus',e:'e-lulus',ok:function(v){return v!=='';},msg:'Wajib dipilih'},
+     {id:'i-nisn',e:'e-nisn',ok:function(v){return v.trim().length>0;},msg:'Wajib diisi'},
+     {id:'i-ijazah',e:'e-ijazah',ok:function(v){return v.trim().length>0;},msg:'Wajib diisi'},
+     {id:'i-rapor',e:'e-rapor',ok:function(v){var n=parseFloat(v);return !isNaN(n)&&n>=0&&n<=100;},msg:'Nilai 0-100'}],
+  3:[{id:'i-jalur',e:'e-jalur',ok:function(v){return v!=='';},msg:'Wajib dipilih'},
+     {id:'i-f1',e:'e-f1',ok:function(){return !!document.getElementById('i-f1').files[0];},msg:'Wajib diunggah'},
+     {id:'i-f2',e:'e-f2',ok:function(){return !!document.getElementById('i-f2').files[0];},msg:'Wajib diunggah'},
+     {id:'i-f3',e:'e-f3',ok:function(){return !!document.getElementById('i-f3').files[0];},msg:'Wajib diunggah'},
+     {id:'i-f4',e:'e-f4',ok:function(){return !!document.getElementById('i-f4').files[0];},msg:'Wajib diunggah'}]
+};
+function validasi(step){
+  var ok=true;
+  (FIELDS[step]||[]).forEach(function(f){
+    var el=document.getElementById(f.id),val=el?el.value:'';
+    if(!f.ok(val)){
+      ok=false;
+      if(el)el.classList.add('err');
+      var eh=document.getElementById(f.e);
+      if(eh){eh.textContent=f.msg;eh.classList.add('show');}
+    } else {
+      if(el)el.classList.remove('err');
+      var eh=document.getElementById(f.e);
+      if(eh)eh.classList.remove('show');
+    }
+  });
+  return ok;
+}
+document.querySelectorAll('.fg input,.fg select,.fg textarea').forEach(function(el){
+  el.addEventListener('input',function(){el.classList.remove('err');});
+});
+function showToast(msg){
+  var t=document.getElementById('toastErr');
+  document.getElementById('toastMsg').textContent=msg;
+  t.classList.add('show');
+  setTimeout(function(){t.classList.remove('show');},3500);
+}
+function lanjut(step){
+  if(!validasi(step)){showToast('Mohon lengkapi semua kolom yang ditandai.');return;}
+  if(step===3){
+    var items=[['Nama',document.getElementById('i-nama').value],['NIK',document.getElementById('i-nik').value],
+      ['Tempat, Tgl Lahir',document.getElementById('i-tl').value+', '+document.getElementById('i-tgl').value],
+      ['Jenis Kelamin',document.getElementById('i-jk').value],['Asal Sekolah',document.getElementById('i-smp').value],
+      ['Tahun Lulus',document.getElementById('i-lulus').value],['Jalur',document.getElementById('i-jalur').value],
+      ['Nilai Rapor',document.getElementById('i-rapor').value]];
+    document.getElementById('ringkasan').innerHTML=items.map(function(i){
+      return '<div style="color:rgba(255,255,255,.4);font-size:.72rem;text-transform:uppercase;letter-spacing:.07em">'+i[0]+'</div>'
+            +'<div style="color:#fff;font-weight:600">'+i[1]+'</div>';
+    }).join('');
+  }
+  showPanel(step+1);
+}
+function showPanel(n){
+  document.querySelectorAll('.form-panel').forEach(function(p){p.classList.remove('active');});
+  document.getElementById('p'+n).classList.add('active');
+  for(var i=1;i<=4;i++){
+    var si=document.getElementById('si-'+i),sc=document.getElementById('sc-'+i);
+    si.classList.remove('active','done');
+    if(i<n){si.classList.add('done');sc.innerHTML='<i class="bi bi-check-lg"></i>';}
+    else if(i===n){si.classList.add('active');sc.textContent=i;}
+    else sc.textContent=i;
+  }
+  window.scrollTo({top:document.getElementById('pendaftaran').offsetTop-80,behavior:'smooth'});
+}
+function kirim(){
+  if(!document.getElementById('i-setuju').checked){showToast('Centang pernyataan persetujuan.');return;}
+  var nomor='PPDB-2025-'+Math.floor(10000+Math.random()*90000);
+  document.getElementById('nomorDaftar').textContent=nomor;
+  document.querySelectorAll('.form-panel').forEach(function(p){p.classList.remove('active');});
+  document.getElementById('p5').classList.add('active');
+  for(var i=1;i<=4;i++){document.getElementById('si-'+i).classList.add('done');document.getElementById('sc-'+i).innerHTML='<i class="bi bi-check-lg"></i>';}
+  if(!GS_URL)return;
+  var data={'No. Pendaftaran':nomor,'Nama Lengkap':document.getElementById('i-nama').value,
+    'NIK':document.getElementById('i-nik').value,'Tempat Lahir':document.getElementById('i-tl').value,
+    'Tanggal Lahir':document.getElementById('i-tgl').value,
+    'L/P':document.getElementById('i-jk').value==='Laki-laki'?'L':'P',
+    'Jalur':document.getElementById('i-jalur').value,'Asal SMP/MTs':document.getElementById('i-smp').value,
+    'Kab/Kota Asal':document.getElementById('i-kota').value,'Nilai Rapor':document.getElementById('i-rapor').value,
+    'No. HP/WA':document.getElementById('i-hp').value,'Email':document.getElementById('i-email').value,
+    'Status Berkas':'Menunggu Verifikasi','Status Seleksi':'Menunggu Verifikasi',
+    'Tanggal Daftar':new Date().toLocaleDateString('id-ID')};
+  fetch(GS_URL+'?action=add&sheet=DATA&data='+encodeURIComponent(JSON.stringify(data)))
+    .then(function(r){return r.json();})
+    .then(function(res){
+      if(res.status==='ok'){
+        var el=document.getElementById('successExtra');
+        if(el)el.innerHTML+='<br><i class="bi bi-cloud-check-fill" style="color:#16a34a"></i> <strong style="color:#16a34a">Data tersimpan ke database.</strong>';
+      }
+    }).catch(function(){});
+}
+function resetForm(){
+  document.querySelectorAll('.fg input,.fg select,.fg textarea').forEach(function(el){el.value='';el.classList.remove('err');});
+  showPanel(1);
+}
+
+// Timeline animation
+var obs=new IntersectionObserver(function(entries){
+  entries.forEach(function(e,i){if(e.isIntersecting)setTimeout(function(){e.target.classList.add('visible');},i*120);});
+},{threshold:0.15});
+document.querySelectorAll('.tl-item').forEach(function(el){obs.observe(el);});
+
+// ══ GOOGLE SHEETS SYNC ══════════════════════════════════════
+if(GS_URL){
+  // Load config: buka/tutup, kuota
+  fetch(GS_URL+'?action=read&sheet=CONFIG')
+    .then(function(r){return r.json();})
+    .then(function(res){
+      if(res.status!=='ok')return;
+      var c=res.data;
+      if(c['kuota_total']){var el=document.getElementById('heroKuota');if(el)el.textContent=c['kuota_total'];}
+      var buka=c['buka_pendaftaran']!=='false';
+      var maint=c['maintenance']==='true';
+      var fw=document.getElementById('formWrap'),fd=document.getElementById('formDisabled');
+      if(maint){
+        fd.classList.add('show');fw.style.display='none';
+        document.getElementById('fdTitle').textContent='Mode Maintenance';
+        document.getElementById('fdMsg').textContent='Sistem sedang dalam pemeliharaan. Silakan coba kembali nanti.';
+      } else if(!buka){
+        fd.classList.add('show');fw.style.display='none';
+      }
+    }).catch(function(){});
+
+  // Load pengumuman aktif
+  fetch(GS_URL+'?action=read&sheet=PENGUMUMAN&public=1')
+    .then(function(r){return r.json();})
+    .then(function(res){
+      if(res.status!=='ok'||!res.data.length)return;
+      var list=document.getElementById('pgList');
+      list.innerHTML=res.data.map(function(pg){
+        return '<div class="pg-card"><div class="pg-head"><h4><i class="bi bi-megaphone-fill" style="color:var(--gold)"></i>'+pg.judul+'</h4><span class="pg-tgl">'+pg.tanggal+'</span></div><div class="pg-body">'+pg.isi.replace(/\n/g,'<br>')+'</div></div>';
+      }).join('');
+    }).catch(function(){});
+}
+
+// Cek status
+function cekStatus(){
+  var q=(document.getElementById('cekInput').value||'').trim();
+  var result=document.getElementById('cekResult');
+  function field(l,v){return '<div class="cek-field"><p>'+l+'</p><span>'+v+'</span></div>';}
+  function render(data){
+    if(!data||!data.length){
+      result.innerHTML='<div class="cek-card"><div class="cek-info"><i class="bi bi-person-x"></i>Data tidak ditemukan. Periksa kembali nomor atau nama Anda.</div></div>';
+    } else {
+      var d=data[0];
+      var sBg={'Diterima':'#f0fdf4','Tidak Diterima':'#fef2f2','Terverifikasi':'#eff6ff','Menunggu Verifikasi':'#fffbeb'};
+      var sCl={'Diterima':'#166534','Tidak Diterima':'#991b1b','Terverifikasi':'#1e40af','Menunggu Verifikasi':'#92400e'};
+      var s=d.seleksi||'--';
+      result.innerHTML='<div class="cek-card">'
+        +'<div class="cek-card-head" style="background:'+(sBg[s]||'#f8fafc')+'">'
+        +'<strong>'+(d.nama||'--')+'</strong>'
+        +'<span class="cek-badge" style="background:'+(sBg[s]||'#e2e8f0')+';color:'+(sCl[s]||'#334155')+';border:1.5px solid '+(sCl[s]||'#94a3b8')+'33">'+s+'</span>'
+        +'</div><div class="cek-grid">'
+        +field('No. Pendaftaran',d.id||'--')
+        +field('Jalur',d.jalur||'--')
+        +field('Asal Sekolah',d.smp||'--')
+        +field('Status Berkas',d.berkas||'--')
+        +field('Daftar Ulang',d.du||'--')
+        +field('Tgl Daftar',d.tglDaftar||'--')
+        +'</div></div>';
+    }
+    result.classList.add('show');
+  }
+  if(!q){result.innerHTML='<div class="cek-card"><div class="cek-info"><i class="bi bi-exclamation-circle"></i>Masukkan nomor pendaftaran atau nama.</div></div>';result.classList.add('show');return;}
+  if(!GS_URL){result.innerHTML='<div class="cek-card"><div class="cek-info"><i class="bi bi-cloud-slash"></i>Belum terhubung ke database. Hubungi panitia PPDB.</div></div>';result.classList.add('show');return;}
+  result.innerHTML='<div class="cek-card"><div class="cek-info"><i class="bi bi-hourglass-split"></i>Mencari data...</div></div>';result.classList.add('show');
+  fetch(GS_URL+'?action=read&sheet=DATA&cekId='+encodeURIComponent(q))
+    .then(function(r){return r.json();})
+    .then(function(res){render(res.status==='ok'?res.data:null);})
+    .catch(function(){result.innerHTML='<div class="cek-card"><div class="cek-info"><i class="bi bi-wifi-off"></i>Gagal terhubung. Coba lagi.</div></div>';});
+}
+
+/* ══ GOOGLE SHEETS — PPDB ════════════ */
+var GS_URL_PPDB = localStorage.getItem('ppdb_gs_url') || '';
+
+document.addEventListener('DOMContentLoaded', function(){
+  if(GS_URL_PPDB){ loadCfgPPDB(); loadPengumuman(); }
+});
+
+function loadCfgPPDB(){
+  fetch(GS_URL_PPDB+'?action=read&sheet=CONFIG')
+  .then(function(r){return r.json();})
+  .then(function(res){
+    if(res.status!=='ok') return;
+    var cfg=res.data;
+    var buka=cfg['buka_pendaftaran']!=='false';
+    var maint=cfg['maintenance']==='true';
+    var wrap=document.getElementById('formWrap');
+    var dis=document.getElementById('formDisabled');
+    if(wrap&&dis){
+      if(maint||!buka){dis.classList.add('show');wrap.style.display='none';
+        var h3=dis.querySelector('h3');if(h3)h3.textContent=maint?'Mode Maintenance':'Pendaftaran Ditutup';
+      }else{dis.classList.remove('show');wrap.style.display='';}
+    }
+    if(cfg['kuota_total']){var el=document.querySelector('.hs-num');if(el)el.textContent=cfg['kuota_total'];}
+  }).catch(function(){});
+}
+
+function loadPengumuman(){
+  fetch(GS_URL_PPDB+'?action=read&sheet=PENGUMUMAN&public=1')
+  .then(function(r){return r.json();})
+  .then(function(res){
+    if(res.status!=='ok'||!res.data.length)return;
+    var list=document.getElementById('pgList');if(!list)return;
+    list.innerHTML=res.data.map(function(pg){
+      return '<div class="pg-item"><div class="pg-item-head"><h4><i class="bi bi-megaphone-fill" style="color:var(--gold);margin-right:.4rem"></i>'+pg.judul+'</h4><span class="pg-badge">'+pg.tanggal+'</span></div><div class="pg-item-body">'+pg.isi+'</div></div>';
+    }).join('');
+  }).catch(function(){});
+}
+
+// Override kirim() — simpan form ke Sheets
+var _kirOrig=kirim;
+kirim=function(){
+  if(!document.getElementById('i-setuju').checked){showToast('Centang pernyataan persetujuan terlebih dahulu.');return;}
+  var nomor='PPDB-2025-'+Math.floor(10000+Math.random()*90000);
+  document.getElementById('nomorDaftar').textContent=nomor;
+  document.querySelectorAll('.form-panel').forEach(function(p){p.classList.remove('active');});
+  document.getElementById('p5').classList.add('active');
+  for(var i=1;i<=4;i++){document.getElementById('si-'+i).classList.add('done');document.getElementById('sc-'+i).innerHTML='<i class="bi bi-check-lg"></i>';}
+  if(!GS_URL_PPDB)return;
+  var data={
+    'No. Pendaftaran':nomor,
+    'Nama Lengkap':document.getElementById('i-nama').value,
+    'NIK':document.getElementById('i-nik').value,
+    'Tempat Lahir':document.getElementById('i-tl').value,
+    'Tanggal Lahir':document.getElementById('i-tgl').value,
+    'L/P':document.getElementById('i-jk').value==='Laki-laki'?'L':'P',
+    'Jalur':document.getElementById('i-jalur').value,
+    'Asal SMP/MTs':document.getElementById('i-smp').value,
+    'Kab/Kota Asal':document.getElementById('i-kota').value,
+    'Nilai Rapor':document.getElementById('i-rapor').value,
+    'No. HP/WA':document.getElementById('i-hp').value,
+    'Email':document.getElementById('i-email').value,
+    'Status Berkas':'Menunggu Verifikasi',
+    'Status Seleksi':'Menunggu Verifikasi',
+    'Tanggal Daftar':new Date().toLocaleDateString('id-ID'),
+  };
+  fetch(GS_URL_PPDB+'?action=add&sheet=DATA&data='+encodeURIComponent(JSON.stringify(data)))
+  .then(function(r){return r.json();})
+  .then(function(res){
+    if(res.status==='ok'){
+      var m=document.querySelector('#p5 .success-msg p:last-of-type');
+      if(m)m.innerHTML+='<br><i class="bi bi-cloud-check-fill" style="color:#16a34a"></i> <strong style="color:#16a34a">Data tersimpan ke database.</strong>';
+    }
+  }).catch(function(){});
+};
+
+function cekStatus(){
+  var q=(document.getElementById('cekInput').value||'').trim();
+  var box=document.getElementById('cekResult');
+  function show(html){box.innerHTML=html;box.classList.add('show');}
+  function field(l,v){return '<div class="cek-field"><p>'+l+'</p><span>'+v+'</span></div>';}
+  if(!q){show('<div class="cek-card"><div class="cek-notfound"><i class="bi bi-exclamation-circle"></i>Masukkan nomor atau nama lengkap.</div></div>');return;}
+  if(!GS_URL_PPDB){show('<div class="cek-card"><div class="cek-notfound"><i class="bi bi-cloud-slash"></i>Belum terhubung ke database. Hubungi panitia langsung.</div></div>');return;}
+  show('<div class="cek-card"><div class="cek-notfound"><i class="bi bi-hourglass-split"></i>Mencari data...</div></div>');
+  fetch(GS_URL_PPDB+'?action=read&sheet=DATA&cekId='+encodeURIComponent(q))
+  .then(function(r){return r.json();})
+  .then(function(res){
+    var data=res.status==='ok'?res.data:null;
+    if(!data||!data.length){show('<div class="cek-card"><div class="cek-notfound"><i class="bi bi-person-x"></i>Data tidak ditemukan. Periksa kembali nomor/nama Anda.</div></div>');return;}
+    var d=data[0];
+    var sBg={'Diterima':'#f0fdf4','Tidak Diterima':'#fef2f2','Terverifikasi':'#eff6ff','Menunggu Verifikasi':'#fffbeb'};
+    var sClr={'Diterima':'#166534','Tidak Diterima':'#991b1b','Terverifikasi':'#1e40af','Menunggu Verifikasi':'#92400e'};
+    var s=d.seleksi||'--';
+    show('<div class="cek-card"><div class="cek-card-head" style="background:'+(sBg[s]||'#f8fafc')+'">'
+      +'<strong>'+(d.nama||'--')+'</strong>'
+      +'<span style="background:'+(sBg[s]||'#e2e8f0')+';color:'+(sClr[s]||'#334155')+';padding:.25rem .75rem;border-radius:20px;font-size:.75rem;font-weight:700">'+s+'</span>'
+      +'</div><div class="cek-grid">'
+      +field('No. Pendaftaran',d.id||'--')
+      +field('Jalur',d.jalur||'--')
+      +field('Asal Sekolah',d.smp||'--')
+      +field('Status Berkas',d.berkas||'--')
+      +field('Daftar Ulang',d.du||'--')
+      +field('Tgl Daftar',d.tglDaftar||'--')
+      +'</div></div>');
+  }).catch(function(){show('<div class="cek-card"><div class="cek-notfound"><i class="bi bi-wifi-off"></i>Gagal terhubung. Coba lagi.</div></div>');});
+}
+
+</script>
+</body>
+</html>
